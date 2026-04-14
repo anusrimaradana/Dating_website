@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>profiles</title>
+<style>
+    /* General styling for the body */
+    body {
+        font-family: Arial, sans-serif; /* Set font family */
+        background-image: url(./photos/scroll\ bg.png); /* Set background image */
+        color:#333; /* Set text color */
+        padding: 20px; /* Add padding */
+    }
+
+    /* Styling for profile containers */
+    .container {
+        max-width: 800px; /* Set maximum width */
+        margin: 0 auto; /* Center align */
+        background-color: aqua; /* Set background color */
+    }
+
+    /* Styling for background video (not present in the provided code) */
+    #background-video {
+        position: fixed; /* Fixed position */
+        top: 0; /* Align to top */
+        left: 0; /* Align to left */
+        min-width: 100%; /* Minimum width */
+        min-height: 100%; /* Minimum height */
+        width: auto; /* Auto width */
+        height: auto; /* Auto height */
+        z-index: -1; /* Behind other content */
+    }
+
+    /* Styling for student profile cards */
+    .student {
+        background-color:rgb(251, 227, 227); /* Set background color */
+        border-radius: 8px; /* Rounded corners */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add box shadow */
+        margin-bottom: 20px; /* Bottom margin */
+        padding: 20px; /* Padding */
+        transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out; /* Transition effect */
+    }
+
+    /* Hover effect for student profile cards */
+    .student:hover {
+        background-color: white; /* Change background color on hover */
+        transform: translateY(-2px); /* Move card slightly on hover */
+    }
+
+    /* Styling for student images */
+    .student img {
+        max-width: 100px; /* Set maximum width */
+        border-radius: 50%; /* Circle border */
+        margin-right: 20px; /* Right margin */
+    }
+
+    /* Styling for student names */
+    .name {
+        font-size: 24px; /* Font size */
+        font-weight: bold; /* Bold text */
+        color: #007bff; /* Text color */
+        margin-bottom: 10px; /* Bottom margin */
+    }
+
+    /* Styling for details section */
+    .details {
+        display: grid; /* Grid layout */
+        grid-template-columns: 1fr 2fr; /* Two columns */
+    }
+
+    /* Styling for paragraphs in details */
+    .details p {
+        margin: 10px 0; /* Margin */
+    }
+
+    /* Styling for interests and hobbies */
+    .interests,
+    .hobbies {
+        font-weight: bold; /* Bold text */
+    }
+
+    /* Styling for individual interests and hobbies */
+    .interests span,
+    .hobbies span {
+        display: inline-block; /* Display as inline block */
+        padding: 5px 10px; /* Padding */
+        margin-top: 10px; /* Top margin */
+        margin-right: 5px; /* Right margin */
+        background-color: #007bff; /* Background color */
+        color: #fff; /* Text color */
+        border-radius: 20px; /* Rounded corners */
+    }
+
+    /* Animation for bounce-in effect */
+    .bounce-in {
+        animation: bounceIn 5s infinite ease; /* Animation properties */
+    }
+
+    /* Keyframes for bounce-in animation */
+    @keyframes bounceIn {
+        0% {
+            transform: scale(1); /* Initial scale */
+            color:rgb(215, 10, 113); /* Text color */
+        }
+        50% {
+            transform: scale(1.2); /* Scale at midpoint */
+            color:rgb(215, 10, 113); /* Text color */
+        }
+        100% {
+            transform: scale(1); /* Final scale */
+            color:rgb(215, 10, 113); /* Text color */
+        }
+    }
+
+    /* Styling for select dropdowns */
+    select {
+        margin-bottom: 20px; /* Bottom margin */
+        padding: 10px; /* Padding */
+        margin-top: 5px; /* Top margin */
+        margin-right: 10px; /* Right margin */
+        background-color: rgb(248, 241, 244); /* Background color */
+        border: 1px solid #ccc; /* Border */
+        border-radius: 3px; /* Rounded corners */
+        box-sizing: border-box; /* Box sizing */
+    }
+    /* Button styles */
+    button {
+        font-family: Verdana, Geneva, Tahoma, sans-serif; /* Set font family for buttons */
+        padding: 10px 20px; /* Add padding to buttons */
+        background-color: #53eb6f; /* Set button background color */
+        color: #fff; /* Set button text color */
+        border: none; /* Remove button border */
+        border-radius: 3px; /* Add border radius */
+        cursor: pointer; /* Change cursor to pointer on hover */
+    }
+</style>
+
+</head>
+<body>
+<h1 style="color:rgb(215, 10, 113); text-align:center" class="bounce-in">Scroll for Love....<br> Your Date Awaits!!!!</h1>
+
+<div style="text-align: center;"> 
+    <!-- Gender filter dropdown -->
+    <label for="genderFilter" style="font-weight: bolder;">Filter by Gender:</label>
+    <select id="genderFilter">
+        <option value="All">All</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Others">Others</option>
+    </select>
+
+    <!-- Year of Study filter dropdown -->
+    <label for="yearFilter" style="font-weight: bolder;">Filter by Year of Study:</label>
+    <select id="yearFilter">
+        <option value="All">All</option>
+        <option value="1st">First Year</option>
+        <option value="2nd">Second Year</option>
+        <option value="3rd">Third Year</option>
+        <option value="4th">Fourth Year</option>
+    </select>
+    
+    <!-- Interests filter dropdown -->
+    <label for="interestsFilter" style="font-weight: bolder;">Filter by Interests:</label>
+    <select id="interestsFilter">
+        <option value="All">All</option>
+        <option value="Music">Music</option>
+        <option value="Sports">Sports</option>
+        <option value="Traveling">Traveling</option>
+        <option value="Movies">Movies</option>
+        <option value="Literature">Literature</option>
+        <option value="Technology">Technology</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Art">Art</option>
+    </select>
+    
+    <!-- Hobbies filter dropdown -->
+    <label for="hobbiesFilter" style="font-weight: bolder;">Filter by Hobbies:</label>
+    <select id="hobbiesFilter">
+        <option value="All">All</option>
+        <option value="Reading">Reading</option>
+        <option value="Cooking">Cooking</option>
+        <option value="Coding">Coding</option>
+        <option value="Gardening">Gardening</option>
+        <option value="Painting">Painting</option>
+        <option value="Watching YouTube/Instagram">Watching YouTube/Instagram</option>
+        <option value="Playing musical instruments">Playing musical instruments</option>
+        <option value="Photography">Photography</option>
+    </select>
+</div>
+
+<!-- Container for profiles -->
+<div id="profilesContainer" class="profiles-container"></div>
+
+<script>
+    // When the DOM content is loaded, execute the following code
+    document.addEventListener('DOMContentLoaded', async () => {
+        const profilesContainer = document.getElementById('profilesContainer'); // Get the profiles container element
+        const yearFilter = document.getElementById('yearFilter'); // Get the year filter dropdown element
+        const interestsFilter = document.getElementById('interestsFilter'); // Get the interests filter dropdown element
+        const hobbiesFilter = document.getElementById('hobbiesFilter'); // Get the hobbies filter dropdown element
+        const genderFilter = document.getElementById('genderFilter'); // Get the gender filter dropdown element
+
+        // Fetch data from a JSON file asynchronously
+        const response = await fetch('students.json'); // Fetch data from 'students.json' file
+        const data = await response.json(); // Convert the fetched data to JSON format
+
+        // Function to create profile cards dynamically based on filtered data
+        const createProfileCards = (students) => {
+            profilesContainer.innerHTML = ''; // Clear previous content in the profiles container
+
+            // Loop through each student data and create profile cards
+            students.forEach(student => {
+                // Create container for each student
+                const container = document.createElement('div');
+                container.className = 'container';
+                container.id = student["IITB Roll Number"]; // Set container ID based on student's IITB Roll Number
+
+                // Create student card element
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student';
+
+                // Create and populate student's name element
+                const name = document.createElement('div');
+                name.className = 'name';
+                name.textContent = student.Name;
+                studentCard.appendChild(name);
+
+                // Create details section for student information
+                const details = document.createElement('div');
+                details.className = 'details';
+
+                // Create and populate student's image element
+                const img = document.createElement('img');
+                img.src = student.Photo;
+                img.alt = student.Name;
+                details.appendChild(img);
+
+                // Create and populate student's information details such as roll number, year of study, age, gender, interests, hobbies, and email
+                const info = document.createElement('div');
+
+                // Create and populate roll number paragraph
+                const rollNumber = document.createElement('p');
+                rollNumber.innerHTML = `<strong>IITB Roll Number:</strong> ${student['IITB Roll Number']}`;
+                info.appendChild(rollNumber);
+
+                // Create and populate year of study paragraph
+                const year = document.createElement('p');
+                year.innerHTML = `<strong>Year of Study:</strong> ${student['Year of Study']}`;
+                info.appendChild(year);
+
+                // Create and populate age paragraph
+                const age = document.createElement('p');
+                age.innerHTML = `<strong>Age:</strong> ${student.Age}`;
+                info.appendChild(age);
+
+                // Create and populate gender paragraph
+                const gender = document.createElement('p');
+                gender.innerHTML = `<strong>Gender:</strong> ${student.Gender}`;
+                info.appendChild(gender);
+
+                // Create and populate interests paragraph
+                const interests = document.createElement('p');
+                interests.className = 'interests';
+                interests.innerHTML = `<strong>Interests:</strong> ${student.Interests.map(interest => `<span>${interest}</span>`).join(', ')}`;
+                info.appendChild(interests);
+
+                // Create and populate hobbies paragraph
+                const hobbies = document.createElement('p');
+                hobbies.className = 'hobbies';
+                hobbies.innerHTML = `<strong>Hobbies:</strong> ${student.Hobbies.map(hobby => `<span>${hobby}</span>`).join(', ')}`;
+                info.appendChild(hobbies);
+
+                // Create and populate email paragraph with link
+                const email = document.createElement('p');
+                email.style.color = 'darkblue';
+                email.innerHTML = `<strong>Email:</strong> <a href="mailto:${student.Email}">Feel free to drop me an email</a>`;
+                info.appendChild(email);
+
+                // Append info details to details section
+                details.appendChild(info);
+
+                // Append details section to student card
+                studentCard.appendChild(details);
+
+                // Append student card to container
+                container.appendChild(studentCard);
+
+                // Append container to profiles container
+                profilesContainer.appendChild(container);
+            });
+        };
+
+        // Function to filter data based on year of study
+        const filterByYear = (year) => {
+            if (year === 'All') {
+                createProfileCards(data); // Show all students if 'All' is selected
+            } else {
+                // Filter data based on selected year and create profile cards with filtered data
+                const filteredData = data.filter(student => student['Year of Study'] === year);
+                createProfileCards(filteredData);
+            }
+        };
+
+        // Function to filter data based on interests
+        const filterByInterests = (interest) => {
+            if (interest === 'All') {
+                createProfileCards(data); // Show all students if 'All' is selected
+            } else {
+                // Filter data based on selected interest and create profile cards with filtered data
+                const filteredData = data.filter(student => student.Interests.includes(interest));
+                createProfileCards(filteredData);
+            }
+        };
+
+        // Function to filter data based on hobbies
+        const filterByHobbies = (hobby) => {
+            if (hobby === 'All') {
+                createProfileCards(data); // Show all students if 'All' is selected
+            } else {
+                // Filter data based on selected hobby and create profile cards with filtered data
+                const filteredData = data.filter(student => student.Hobbies.includes(hobby));
+                createProfileCards(filteredData);
+            }
+        };
+
+        // Function to filter data based on gender
+        const filterByGender = (gender) => {
+            if (gender === 'All') {
+                createProfileCards(data); // Show all students if 'All' is selected
+            } else {
+                // Filter data based on selected gender and create profile cards with filtered data
+                const filteredData = data.filter(student => student.Gender === gender);
+                createProfileCards(filteredData);
+            }
+        };
+
+        // Initial display of all students' profile cards
+        createProfileCards(data);
+
+        // Event listener for year filter change
+        yearFilter.addEventListener('change', () => {
+            const selectedYear = yearFilter.value; // Get the selected year value
+            filterByYear(selectedYear); // Call filterByYear function with selected year
+        });
+
+        // Event listener for interests filter change
+        interestsFilter.addEventListener('change', () => {
+            const selectedInterest = interestsFilter.value; // Get the selected interest value
+            filterByInterests(selectedInterest); // Call filterByInterests function with selected interest
+        });
+
+        // Event listener for hobbies filter change
+        hobbiesFilter.addEventListener('change', () => {
+            const selectedHobby = hobbiesFilter.value; // Get the selected hobby value
+            filterByHobbies(selectedHobby); // Call filterByHobbies function with selected hobby
+        });
+
+        // Event listener for gender filter change
+        genderFilter.addEventListener('change', () => {
+            const selectedGender = genderFilter.value; // Get the selected gender value
+            filterByGender(selectedGender); // Call filterByGender function with selected gender
+        });
+    });
+</script>
+
+    <video autoplay muted loop id="background-video">
+        <source src="./photos/scroll_v2.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+ <!-- Buttons for navigation -->
+ <div style="text-align: center;">
+    <button type="button" onclick="window.location.href='./dating.html'">Go back to dating form</button>
+    <button type="button" onclick="window.location.href='./login.html'">Logout</button>
+</div>
+
+</body>
+</html>

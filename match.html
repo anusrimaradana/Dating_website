@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>perfect fit</title>
+<!-- HTML head section -->
+<style>
+    /* Global styles */
+    body {
+        font-family: Arial, sans-serif; /* Set font family for body text */
+        color: #333; /* Set text color */
+        padding: 20px; /* Add padding around content */
+    }
+
+    /* Container styles */
+    .container {
+        padding-top: 180px; /* Add top padding to containers */
+        display: none; /* Initially hide containers */
+        max-width: 700px; /* Set max width for containers */
+        margin: 0 auto; /* Center containers horizontally */
+    }
+
+    /* Centered container styles */
+    .centered-container {
+        display: flex; /* Use flexbox for centering */
+        justify-content: center; /* Horizontally center the container */
+        align-items: center; /* Vertically center the container */
+        width: 800px; /* Set width to 800px */
+        margin: 0 auto; /* Auto margin horizontally to center */
+    }
+
+    /* Background video styles */
+    #background-video {
+        position: fixed; /* Position the video element */
+        top: 0;
+        left: 0;
+        min-width: 100%; /* Set minimum width to cover viewport */
+        min-height: 100%; /* Set minimum height to cover viewport */
+        width: auto;
+        height: auto;
+        z-index: -1; /* Place video behind other content */
+        object-fit: cover; /* Cover the entire container with video */
+    }
+
+    /* Student card styles */
+    .student {
+        background-color: rgba(254, 252, 252, 0.9); /* Set background color with transparency */
+        border-radius: 8px; /* Add border radius for rounded corners */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add box shadow for depth */
+        margin-bottom: 20px; /* Add space between student cards */
+        padding: 20px; /* Add padding inside the card */
+        transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out; /* Add transition effects */
+    }
+
+    .student:hover {
+        background-color: white; /* Change background color on hover */
+        transform: translateY(-2px); /* Move card upward on hover */
+    }
+
+    .student img {
+        max-width: 100px; /* Set max width for student images */
+        border-radius: 50%; /* Make images circular */
+        margin-right: 20px; /* Add space between image and text */
+    }
+
+    .name {
+        font-size: 24px; /* Set font size */
+        font-weight: bold; /* Set font weight to bold */
+        color: #007bff; /* Set text color */
+        margin-bottom: 10px; /* Add space below the name */
+    }
+
+    .details {
+        display: grid; /* Use grid layout for details */
+        grid-template-columns: 1fr 2fr; /* Set column widths */
+    }
+
+    .details p {
+        margin: 10px 0; /* Add margin to paragraphs */
+    }
+
+    .interests,
+    .hobbies {
+        font-weight: bold; /* Set font weight to bold */
+    }
+
+    .interests span,
+    .hobbies span {
+        display: inline-block; /* Display spans inline */
+        padding: 5px 10px; /* Add padding around spans */
+        margin-top: 10px; /* Add space above spans */
+        margin-right: 5px; /* Add space between spans */
+        background-color: #007bff; /* Set background color */
+        color: #fff; /* Set text color */
+        border-radius: 20px; /* Add border radius for rounded corners */
+    }
+
+    /* Button styles */
+    button {
+        font-family: Verdana, Geneva, Tahoma, sans-serif; /* Set font family for buttons */
+        padding: 10px 20px; /* Add padding to buttons */
+        background-color: #53eb6f; /* Set button background color */
+        color: #fff; /* Set button text color */
+        border: none; /* Remove button border */
+        border-radius: 3px; /* Add border radius */
+        cursor: pointer; /* Change cursor to pointer on hover */
+    }
+
+    button:hover {
+        background-color: #16d15e; /* Change button color on hover */
+    }
+</style>
+</head>
+<body>
+    <!--<h1 style="color:rgb(74, 24, 24); text-align:center">Perfect matchedProfile</h1>-->
+    <div id="profilesContainer">
+    </div>
+    <script>
+        // Execute this code when the DOM content is fully loaded
+        document.addEventListener('DOMContentLoaded', async () => {
+            
+            // Get the container where profile cards will be displayed
+            const profilesContainer = document.getElementById('profilesContainer');
+    
+            // Fetch data from a JSON file named 'students.json'
+            const response = await fetch('students.json');
+            const data = await response.json();
+    
+            // Create profile cards dynamically for each student in the data
+            data.forEach(student => {
+                // Create a container for each student
+                const container = document.createElement('div');
+                container.className = 'container';
+                container.id = student["IITB Roll Number"]; // Set the container ID
+    
+                // Create a student card
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student';
+    
+                // Create a div for the student's name
+                const name = document.createElement('div');
+                name.className = 'name';
+                name.textContent = student.Name; // Set the student's name
+                studentCard.appendChild(name); // Append name to student card
+    
+                // Create a div for student details
+                const details = document.createElement('div');
+                details.className = 'details';
+    
+                // Create an image element for the student's photo
+                const img = document.createElement('img');
+                img.src = student.Photo; // Set the source of the image
+                img.alt = student.Name; // Set the alt text for the image
+                details.appendChild(img); // Append image to details div
+    
+                // Create a div for additional information about the student
+                const info = document.createElement('div');
+    
+                // Create paragraphs for different information about the student
+                const rollNumber = document.createElement('p');
+                rollNumber.innerHTML = `<strong>IITB Roll Number:</strong> ${student['IITB Roll Number']}`;
+                info.appendChild(rollNumber);
+    
+                const year = document.createElement('p');
+                year.innerHTML = `<strong>Year of Study:</strong> ${student['Year of Study']}`;
+                info.appendChild(year);
+    
+                const age = document.createElement('p');
+                age.innerHTML = `<strong>Age:</strong> ${student.Age}`;
+                info.appendChild(age);
+    
+                const gender = document.createElement('p');
+                gender.innerHTML = `<strong>Gender:</strong> ${student.Gender}`;
+                info.appendChild(gender);
+    
+                const interests = document.createElement('p');
+                interests.className = 'interests';
+                interests.innerHTML = `<strong>Interests:</strong> ${student.Interests.map(interest => `<span>${interest}</span>`).join(', ')}`;
+                info.appendChild(interests);
+    
+                const hobbies = document.createElement('p');
+                hobbies.className = 'hobbies';
+                hobbies.innerHTML = `<strong>Hobbies:</strong> ${student.Hobbies.map(hobby => `<span>${hobby}</span>`).join(', ')}`;
+                info.appendChild(hobbies);
+    
+                const email = document.createElement('p');
+                email.style.color = 'darkblue'; // Set the text color
+                email.innerHTML = `<strong>Email:</strong> <a href="mailto:${student.Email}">Feel free to drop me an email</a>`;
+                info.appendChild(email);
+    
+                // Append the info div to the details div
+                details.appendChild(info);
+    
+                // Append the details div to the student card
+                studentCard.appendChild(details);
+    
+                // Append the student card to the container
+                container.appendChild(studentCard);
+    
+                // Append the container to the profiles container in the HTML
+                profilesContainer.appendChild(container);
+            });
+    
+            // Get all container elements with the 'container' class
+            const allContainers = document.querySelectorAll('.container');
+    
+            // Get the URL parameters from the current page URL
+            const urlParams = new URLSearchParams(window.location.search);
+    
+            // Get the matchedId parameter from the URL
+            const matchedId = urlParams.get('matchedId');
+    
+            // If matchedId is provided in the URL, display the corresponding container
+            if (matchedId) {
+                document.getElementById(matchedId).style.display = "block"; // Show the container with matchedId
+                window.history.replaceState({}, document.title, window.location.pathname); // Remove matchedId from URL
+            } else {
+                console.error('Matched ID not provided.'); // Log an error if matchedId is not provided
+            }
+            
+        });
+    </script>
+    
+
+    <!-- Background video -->
+    <video autoplay muted loop id="background-video">
+        <source src="./photos/perfect fit v6.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Buttons for navigation -->
+    <div style="text-align: center;">
+        <button type="button" onclick="window.location.href='./dating.html'">Go back to dating form</button>
+        <button type="button" onclick="window.location.href='./login.html'">Logout</button>
+    </div>
+</body>
+</html>

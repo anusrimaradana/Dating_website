@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+    body {
+        background-color: #f9f9f9;
+        background-image: url(./photos/login.jpg); /*sets the background image*/
+        font-family: Arial, sans-serif; /*sets to the given font*/
+    }
+
+    .container {  /* it is a class */
+        margin: auto;
+        max-width: 610px;
+        margin: 100px auto; /*sets top and bottom margin to 100px and automatically sets the containers to centre horizontally */
+        padding: 20px;   /*padding of all 4 sides is set to 20px */
+        background-color: #eeaeba;
+        border-radius: 8px;     
+        box-shadow: 0px 0px 10px rgb(51, 47, 47);  /*adds shadow to background with no horizontal or vertical offset and blur radius of 10px */
+    }
+
+    h2 { 
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+        font-family: cursive;
+    }
+
+    input[type="text"],  /* selector for various input types */
+    input[type="password"], 
+    input[type="submit"] {
+        width:100%; /* setting width to 100% of the parent element */
+        padding: 15px; /* setting padding along all 4 sides to 15px */
+        margin-bottom: 15px; /* setting margin at bottom to 15px */
+        border: 1px solid #ccc;  /*setting border thickness to 1px and line type to solid */
+        border-radius: 5px;  /* curving the box slightly */
+        box-sizing: border-box; /* padding and border are included in the specified width and height */
+        font-size : 15px;     /* setting the font size of these inputs to 15px */
+        font-family: cursive;  /* setting font-sie of these inputs to be cursive */
+    }
+
+    input[type="submit"] {
+        background-color: #4CAF50;  /* colour of this button is set to green */
+        color: white;     /*color of the text is white on this submit button */
+        cursor: pointer;    /*the curser will become a pointer while we go on to this button */
+    }
+
+    input[type="submit"]:hover {
+        background-color: #45a049; /* color of submit button changes to darakgreen on overing */
+        transform: scale(1.03);   /* and the button size increases 0.03 times on hovering */
+    }
+   
+    .text-center {
+        text-align: center;    /*sets the text to be in centre*/
+        font-family: cursive;
+        font-size: 17px;   /* sets the font size to 17px */
+       
+    }
+
+    .text-center a {
+        color: #007bff;    /* the colour of links added is set to blue */
+        text-decoration: none;
+    }
+
+    .text-center a:hover {
+        text-decoration: underline;   /* this sets an underline below the links while we are hovering on the link */
+    }
+    .bounce-in {
+        animation: bounceIn 5s infinite ease; /* the time period for this bounce in anumation is set to 5 sec and this happens infinitely many times */
+    }
+    
+    @keyframes bounceIn {   /* these are sset to get various changes in animation in different state of time */
+        0% {
+            transform: scale(1);
+            color:rgb(215, 10, 113); /* initially the colour is set to hotpink */
+        }
+        50% {
+            transform: scale(1.2);  /* after half the time period the size gradually increases to 1.2 times and color changes to red */
+            color:red;
+        }
+        100% { 
+            transform: scale(1);    /* the final state is same as the initial state */
+            color:rgb(215, 10, 113);
+        }
+    }
+    .glowing-text { /*this sets different colours to shadow according to the given values */
+    text-shadow: 0 0 5px rgb(112, 68, 68), 0 0 10px rgb(254, 30, 146), 0 0 40px rgb(190, 184, 184); 
+}
+@keyframes slideIn {
+    25% {
+        transform: translateX(-5px);    /* at 1/4 th state of animation it will be 5px away towards left */
+    }
+    50% {
+        transform: translateX(+0px);   /* at half of the animation period it will be in the centre position */
+    } 
+    75%{
+        transform:translateX( +5px);  /* at 3/4 th state of animation the text will be at a distance of 5px far towards right */
+    }
+    100%{
+        transform: translateX(0px);  /* at the end of the animation it will be in the same position as it is in the start of the animation */
+    }
+}
+
+.slide-in-text {
+    animation: slideIn 1s infinite; /* the time period of slide in is set to 1second and it occurs infinitely many times */
+}
+</style>
+</head>
+<body>
+    <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif" class="glowing-text">Welcome to our online family!</h2>
+    <h2 style="color: rgb(229, 23, 23)" class="bounce-in">Ready to meet someone special?<br>
+         Log in now and begin your quest for love, fun, and unforgettable moments :)</h2> 
+        
+    <div class="container">
+        <h2>Join Now to unlock your love life !</h2>
+        <form id="loginForm" action="#" method="post"> <!--id of the form is loginform-->
+            <input type="text" name="username" id="username" placeholder="Display name" required>
+            <input type="password" name="password" id="password" placeholder="Secret Code" required>
+            <!--placeholder is the text which appears when ntg is entered in input box-->
+            <input type="submit" id="submit" value="Login">
+        </form>
+
+        <div class="text-center">
+            <p>Don't have an account? <a href="#">Sign up here</a></p>
+            <p><a href="forgot.html">Forgot password?</a></p>
+            <p id="verificationMessage" style="color: red; font-size:larger" class="slide-in-text"></p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+            let username = document.getElementById("username").value; //setting the input given in the username box to variable "username" 
+            let password_in = document.getElementById("password").value;//setting the input given in the password box to variable "password_in"
+            gotodating(username, password_in); //executing function named gotodating with username and password_in as parameters
+        });
+    
+        function gotodating(username, password_in) {
+            fetch('login.json') //  'login.json' is the name of the JSON file from where the info is fetched
+                .then(response => response.json())  //this converts the data from the login.json file into json format
+                .then(data => {
+                    let user = data.find(user => user.username === username && user.password === password_in);
+                    //if there is a key with user somewhere in json file it checks if the password entered matches with the actual password in josn file
+                    if (user) {  //if username and password are correct then it redirects the page to dating.html
+                        window.location.href = "dating.html";
+                    } else {  //if the username and password pair is not correct then it prints the following error message 
+                        document.getElementById('verificationMessage').textContent = "Incorrect username or password. Please try again.";
+                    }
+                })
+                .catch(error => {  //this is used to catch errors while processing .json file
+                    console.error('Error:', error);
+                });
+        }
+    </script>
+    
+</body>
+</html>

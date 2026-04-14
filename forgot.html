@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgot Password?</title>
+<style>
+/* Global styles for the entire body */
+body {
+    font-family: Arial, sans-serif; /* Set font family for the body text */
+    background-color: #f9f9f9; /* Set background color */
+    background-image: url(./photos/forgot.png); /* Set background image */
+    background-repeat: no-repeat; /* Prevent background image from repeating */
+    background-position: top center; /* Position the background image at the top center */
+    background-size: cover; /* Scale the background image to cover the entire element */
+}
+
+/* Container styles */
+.container {
+    max-width: 600px; /* Set maximum width for the container */
+    margin: 100px auto; /* Center the container vertically with top and bottom margin */
+    margin-bottom: 30px; /* Add bottom margin */
+    padding: 20px; /* Add padding inside the container */
+    background-color: whitesmoke; /* Set background color for the container */
+    border-radius: 20px; /* Add border radius for rounded corners */
+    box-shadow: 0px 0px 10px rgb(81, 76, 76); /* Add box shadow for depth */
+    /* Syntax for box-shadow: h-offset v-offset blur spread color inset */
+}
+
+/* Heading styles */
+h2 {
+    text-align: center; /* Center-align heading */
+    margin-bottom: 20px; /* Add bottom margin */
+    color: #333; /* Set text color */
+}
+
+/* Label styles */
+label {
+    display: block; /* Display labels as block elements */
+    margin-bottom: 10px; /* Add bottom margin for labels */
+}
+
+/* Input and button styles */
+input[type="text"],
+input[type="password"],
+button {
+    width: 100%; /* Set width to 100% */
+    padding: 10px; /* Add padding */
+    margin-bottom: 15px; /* Add bottom margin */
+    border: 1px solid #ccc; /* Add border */
+    border-radius: 10px; /* Add border radius for rounded corners */
+    box-sizing: border-box; /* Include border and padding in width calculation */
+    font-size: 20px; /* Set font size */
+}
+
+/* Button styles */
+button {
+    background-color: #4CAF50; /* Set background color for buttons */
+    color: white; /* Set text color for buttons */
+    cursor: pointer; /* Set cursor to pointer for buttons */
+}
+
+/* Button hover styles */
+button:hover {
+    background-color: #45a049; /* Change background color on hover */
+}
+
+/* Hidden class to hide elements */
+.hidden {
+    display: none; /* Hide elements with the hidden class */
+}
+
+/* Keyframes animation for sliding text */
+@keyframes slideIn {
+    25% {
+        transform: translateX(-5px); /* Slide text to the left */
+    }
+    50% {
+        transform: translateX(0px); /* Bring text back to original position */
+    }
+    75% {
+        transform: translateX(5px); /* Slide text to the right */
+    }
+    100% {
+        transform: translateX(0px); /* Bring text back to original position */
+    }
+}
+
+/* Animation class to apply sliding animation */
+.slide-in-text {
+    animation: slideIn 1s infinite; /* Apply slideIn animation continuously */
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <!-- Heading for the forgot password section -->
+        <h2 >Forgot Secret Code?? No Worries..</h2>
+        <!-- Instruction for providing the correct answer -->
+        <h3 style="text-align: center;">Please provide the correct answer to the secret question in order to get your Secret Code.</h3>
+        <!-- Form for entering username and submitting the request -->
+        <form id="forgotPasswordForm" style="text-align:center;">
+            <!-- Label for the username input -->
+            <label for="username">Username:</label>
+            <!-- Input field for entering the username -->
+            <input type="text" id="username" name="username" required>
+            <!-- Button to submit the form and get the secret question -->
+            <button type="submit">Get Secret Question</button>
+        </form>
+    
+        <!-- Container for displaying the secret question -->
+        <div id="secretQuestionContainer" style="display: none; text-align:center">
+            <!-- Paragraph to display the secret question text -->
+            <p id="secretQuestionText"></p>
+            <!-- Input field for entering the secret answer -->
+            <input type="text" id="secretAnswer" name="secretAnswer" placeholder="Enter your answer" required>
+            <!-- Button to verify the entered secret answer -->
+            <button type="button" onclick="verifySecretAnswer()">Verify Answer</button>
+            <!-- Paragraph to display verification messages -->
+            <p id="verificationMessage" style="color:red; " class="slide-in-text"></p>
+        </div>
+    </div>
+    
+</div>
+<script>
+// Add an event listener to the form for submitting the password recovery request
+document.getElementById('forgotPasswordForm').addEventListener('submit', function(event) {
+    // Prevent the default form submission behavior
+    event.preventDefault();
+
+    // Get the entered username from the form
+    let username = document.getElementById('username').value;
+
+    // Fetch user data from a JSON file (assuming 'login.json' contains user data)
+    fetch('login.json')
+        .then(response => response.json()) // Parse the JSON response
+        .then(data => {
+            // Check if the entered username exists in the data
+            if (data.some(user => user.username === username)) {
+                // If the username exists, get the user's secret question
+                let user = data.find(user => user.username === username);
+                let secretQuestion = user.secret_question;
+
+                // Display the secret question in the container and show the container
+                document.getElementById('secretQuestionText').textContent = secretQuestion;
+                document.getElementById('secretQuestionContainer').style.display = 'block';
+            } else {
+                // If the username does not exist, show an alert
+                alert('Username not found.');
+            }
+        })
+        .catch(error => console.error('Error:', error)); // Catch any errors during the fetch process
+});
+
+// Function to verify the entered secret answer
+function verifySecretAnswer() {
+    // Get the entered username and secret answer from the form
+    let username = document.getElementById('username').value;
+    let secretAnswer = document.getElementById('secretAnswer').value;
+
+    // Fetch user data from a JSON file (assuming 'login.json' contains user data)
+    fetch('login.json')
+        .then(response => response.json()) // Parse the JSON response
+        .then(data => {
+            // Check if the entered username exists in the data
+            if (data.some(user => user.username === username)) {
+                // If the username exists, get the user's correct secret answer and password
+                let user = data.find(user => user.username === username);
+                let correctAnswer = user.secret_answer;
+                let password = user.password;
+
+                // Check if the entered secret answer matches the correct answer
+                if (secretAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                    // If the answer is correct, display the secret code
+                    document.getElementById('verificationMessage').style.color = 'green';
+                    document.getElementById('verificationMessage').textContent = `Your secret code is: ${password}`;
+                } else {
+                    // If the answer is incorrect, show an error message
+                    document.getElementById('verificationMessage').textContent = "Incorrect answer. Please try again.";
+                }
+            } else {
+                // If the username does not exist, show an alert
+                alert('Username not found.');
+            }
+        })
+        .catch(error => console.error('Error:', error)); // Catch any errors during the fetch process
+}
+</script>
+<div style="text-align: center;">
+<a href="./login.html" >go to login page</a>
+</div>
+</body>
+</html>

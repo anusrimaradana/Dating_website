@@ -1,0 +1,94 @@
+/* Global styles for the entire body */
+body {
+    font-family: Arial, sans-serif; /* Set font family for the body text */
+    background-color: #f6f0f5; /* Set background color */
+    background-image: url(./photos/login.jpg); /* Set background image */
+}
+
+/* Container styles */
+.container {
+    max-width: 630px; /* Set maximum width for the container */
+    margin: 50px auto; /* Center the container horizontally with top margin */
+    padding: 20px; /* Add padding inside the container */
+    background-color: rgb(250, 200, 209); /* Set background color */
+    border-radius: 5px; /* Add border radius for rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add box shadow for depth */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; /* Set font family for the container text */
+}
+
+/* Heading styles */
+h1 {
+    text-align: center; /* Center-align heading */
+    margin-bottom: 20px; /* Add bottom margin */
+}
+
+/* Form group styles */
+.form-group {
+    margin-bottom: 15px; /* Add bottom margin for form groups */
+}
+
+/* Label styles */
+label {
+    display: block; /* Display labels as block elements */
+    font-weight: bold; /* Set font weight to bold */
+}
+
+/* Input styles for text, email, number, select, file */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+input[type="file"] {
+    width: 100%; /* Set input width to 100% */
+    padding: 10px; /* Add padding */
+    margin-top: 5px; /* Add top margin */
+    margin-right: 10px; /* Add right margin */
+    background-color: rgb(248, 241, 244); /* Set background color for inputs */
+    border: 1px solid #ccc; /* Add border */
+    border-radius: 3px; /* Add border radius */
+    box-sizing: border-box; /* Set box sizing to include border and padding */
+}
+
+/* Input styles for radio buttons and checkboxes */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px; /* Add right margin for radio buttons and checkboxes */
+}
+
+/* Button styles */
+button {
+    font-family: Verdana, Geneva, Tahoma, sans-serif; /* Set font family for buttons */
+    padding: 10px 20px; /* Add padding */
+    background-color: #007bff; /* Set background color for buttons */
+    color: #fff; /* Set text color for buttons */
+    border: none; /* Remove button border */
+    border-radius: 3px; /* Add border radius for buttons */
+    cursor: pointer; /* Set cursor to pointer for buttons */
+}
+
+/* Button hover styles */
+button:hover {
+    background-color: #0056b3; /* Change background color on hover */
+}
+
+/* Logout button styles */
+#logoutBtn {
+    margin-top: 20px; /* Add top margin for the logout button */
+    background-color: #e14c5b; /* Set background color for the logout button */
+}
+
+/* Logout button hover styles */
+#logoutBtn:hover {
+    background-color: #c82333; /* Change background color on hover for the logout button */
+}
+
+/* Find button styles */
+#findBtn {
+    margin-top: 20px; /* Add top margin for the find button */
+    background-color: #80ec34; /* Set background color for the find button */
+}
+
+/* Find button hover styles */
+#findBtn:hover {
+    background-color: #41d64b; /* Change background color on hover for the find button */
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dating Form</title>
+    <link rel="stylesheet" href="style.css"> <!--adding styling externally from the file named style.css-->
+</head>
+
+<body>   
+    <div class="container">
+        <!-- Heading for the dating form -->
+        <h1 style="font-family: cursive;">Are you looking to go on a date?</h1>
+        <!-- Form for entering dating preferences -->
+        <form id="datingForm">
+            <!-- Input field for IITB Roll Number -->
+            <div class="form-group">
+                <label for="rollNumber">IITB Roll Number:</label>
+                <input type="text" id="rollNumber" name="rollNumber">
+            </div>
+            <!-- Input field for Name -->
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+            </div>
+            <!-- Dropdown for Year of Study -->
+            <div class="form-group">
+                <label for="year">Year of Study:</label>
+                <select id="year" name="year">
+                    <option value="1st">1st Year</option>
+                    <option value="2nd">2nd Year</option>
+                    <option value="3rd">3rd Year</option>
+                    <option value="4th">4th Year</option>
+                </select>
+            </div>
+            <!-- Input field for Age -->
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" min="18" max="70" name="age">
+            </div>
+            <!-- Radio buttons for Gender selection -->
+            <div class="form-group">
+                <label for="gender">Gender:</label>
+                <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+            <!-- Checkboxes for selecting Interests -->
+            <div class="form-group">
+                <label for="interests">Interests:</label>
+                <input type="checkbox" name="interests" value="Traveling"> Traveling
+                <input type="checkbox" name="interests" value="Sports"> Sports 
+                <input type="checkbox" name="interests" value="Movies"> Movies
+                <input type="checkbox" name="interests" value="Music"> Music 
+                <input type="checkbox" name="interests" value="Literature"> literature
+                <input type="checkbox" name="interests" value="Technology"> Technology 
+                <input type="checkbox" name="interests" value="Fashion"> Fashion <br>
+                <input type="checkbox" name="interests" value="Art"> Art
+                <!-- Note: Multiple checkboxes can be selected -->
+            </div>
+            <!-- Checkboxes for selecting Hobbies -->
+            <div class="form-group">
+                <label for="hobbies">Hobbies:</label>
+                <input type="checkbox" name="hobbies" value="Reading">Reading 
+                <input type="checkbox" name="hobbies" value="Cooking">Cooking 
+                <input type="checkbox" name="hobbies" value="Coding">Coding 
+                <input type="checkbox" name="hobbies" value="Gardening">Gardening 
+                <input type="checkbox" name="hobbies" value="Painting">Painting 
+                <input type="checkbox" name="hobbies" value="Watching YouTube/Instagram">Watching YouTube/Instagram <br>
+                <input type="checkbox" name="hobbies" value="Playing musical instruments">Playing musical instruments 
+                <input type="checkbox" name="hobbies" value="Photography"> Photography
+                <!-- Note: Multiple checkboxes can be selected -->
+            </div>
+            <!-- Input field for Email -->
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <!-- Input field for uploading Photo -->
+            <div class="form-group">
+                <label for="photo">Photo:</label>
+                <input type="file" id="photo" name="photo">
+            </div>
+            <!-- Radio buttons for setting Priority -->
+            <div class="form-group">
+                <label for="priority">Priority:</label>
+                <label><input type="radio" name="priority" value="year" checked>Year</label>
+                <label><input type="radio" name="priority" value="interests">Interests</label>
+                <label><input type="radio" name="priority" value="hobbies"> Hobbies</label>
+                <label><input type="radio" name="priority" value="anything" checked> Anything</label>
+            </div>
+            <!-- Button to find the perfect fit -->
+            <button id="findBtn" style="width: 100%;">Find your perfect fit</button>
+        </form>
+        <!-- Logout button outside the form -->
+        <button id="logoutBtn" style="width: 100%;">Logout</button>
+        <!-- Button for scrolling more profiles -->
+        <div style="text-align: center;">
+            <button type="button" id="scrollBtn" style="width: 100%; margin: 20px 0px;">More profiles for you to browse</button>
+        </div>
+    </div>
+    <!-- Linking external JavaScript file -->
+    <script src="./script.js"></script>
+</body>
+
+</html>
